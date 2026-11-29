@@ -47,27 +47,21 @@ LINKS.forEach((l, i) => {
   card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 })();
 
-// Background video + sound.
-// Tries sound first; browsers usually block that until the first tap, so it falls back to
-// muted autoplay and turns the sound on at the visitor's first tap/click/key press.
+// Background video + sound (no buttons).
+// Tries to play with sound right away. If the browser blocks sound (most do until the first
+// tap), the video plays muted and the sound switches on at the visitor's first tap/click/key.
 (function () {
-  const v = document.getElementById('bgVideo'), btn = document.getElementById('sound'), hint = document.getElementById('hint');
-  const ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
-  const OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>';
-  if (reduce) { btn.hidden = true; return; }
-  function paint() {
-    btn.innerHTML = v.muted ? OFF : ON;
-    btn.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
-    hint.hidden = !v.muted || hint.dataset.done === '1';
-  }
-  function soundOn() { v.muted = false; v.volume = 1; if (v.paused) v.play().catch(() => {}); hint.dataset.done = '1'; paint(); }
+  const v = document.getElementById('bgVideo');
+  if (reduce) return;                              // show the still poster only
   function arm() {
     const ev = ['pointerdown', 'keydown', 'touchend'];
-    const go = e => { if (btn.contains(e.target)) return; ev.forEach(t => document.removeEventListener(t, go, true)); soundOn(); };
+    const go = () => {
+      ev.forEach(t => document.removeEventListener(t, go, true));
+      v.muted = false; v.volume = 1;
+      if (v.paused) v.play().catch(() => {});
+    };
     ev.forEach(t => document.addEventListener(t, go, true));
   }
-  btn.addEventListener('click', () => { if (v.muted) soundOn(); else { v.muted = true; hint.dataset.done = '1'; paint(); } });
-
   v.muted = false;
-  v.play().then(paint).catch(() => { v.muted = true; v.play().catch(() => {}); paint(); arm(); });
+  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); arm(); });
 })();
