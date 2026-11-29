@@ -70,3 +70,32 @@ document.getElementById('foot').textContent = '© ' + new Date().getFullYear() +
   }
   addEventListener('resize', size); size(); frame();
 })();
+
+// Hero video: starts by itself WITH sound whenever the browser allows it.
+// Browsers (Chrome, Safari, Firefox, phones) often block sound until the visitor's first
+// tap/click/key. In that case the video starts muted at once and the sound switches on
+// at the visitor's very first interaction anywhere on the page. No button needed.
+(function () {
+  const v = document.getElementById('heroVideo'), hint = document.getElementById('soundHint');
+  if (!v) return;
+  if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+
+  function soundOn() {
+    v.muted = false; v.volume = 1;
+    if (v.paused) v.play().catch(() => {});
+    hint.hidden = true;
+  }
+  function waitForFirstTap() {
+    const events = ['pointerdown', 'keydown', 'touchend'];
+    const go = () => { events.forEach(t => document.removeEventListener(t, go, true)); soundOn(); };
+    events.forEach(t => document.addEventListener(t, go, true));
+  }
+
+  v.muted = false;
+  v.play().catch(() => {
+    v.muted = true;                       // blocked: start silently so the video still plays
+    v.play().catch(() => {});
+    hint.hidden = false;
+    waitForFirstTap();
+  });
+})();
