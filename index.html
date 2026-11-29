@@ -12,38 +12,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="glow g1"></div><div class="glow g2"></div>
+<video id="bgVideo" loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true">
+  <source src="intro.mp4" type="video/mp4">
+</video>
+<div class="shade"></div>
 
-<main>
-  <section class="hero rise" aria-label="Featured video">
-    <video id="heroVideo" autoplay playsinline controls preload="auto" poster="poster.jpg">
-      <source src="intro.mp4" type="video/mp4">
-    </video>
-    <div class="hint" id="soundHint" hidden>🔇 Tap anywhere for sound</div>
+<main class="rise">
+  <section class="card" id="card">
+    <div class="avatar"><img src="avatar.jpg" alt="Sumon S K profile picture"></div>
+    <h1>Sumon S K</h1>
+    <p class="tag" id="tag" data-text="Gamer. Creator. Coffee lover."></p>
+    <p class="bio">Hi, I'm Sumon, online as <b>SSK Breeze</b>. I love games, tech and building cool things on the internet. Find me on any of these:</p>
+    <nav class="social" id="social" aria-label="Social links"></nav>
   </section>
-
-  <section class="card rise" style="animation-delay:.15s">
-    <div class="card-in">
-      <div class="avatar"><img src="avatar.jpg" alt="Sumon S K profile picture: a cool bear with sunglasses holding a coffee"></div>
-      <h1>Sumon S K</h1>
-      <p class="handle">@ssk_breeze</p>
-      <p class="tag" id="tag" data-text="Gamer. Creator. Coffee lover."></p>
-      <div class="xp">
-        <div class="xp-row"><span>LVL 21</span><span>Growing every day</span></div>
-        <div class="bar"><i></i></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="about rise" style="animation-delay:.25s">
-    <h2>About me</h2>
-    <p id="intro">Hi, I'm Sumon, and online I go by SSK Breeze. I love games, tech and building cool things on the internet. This page is my home base, so you can find all my profiles in one place. Say hi on any of them!</p>
-  </section>
-
-  <nav class="links" id="links" aria-label="Social links"></nav>
-  <footer id="foot"></footer>
 </main>
+
+<button class="sound" id="sound" type="button" aria-label="Turn sound on"></button>
+<div class="hint" id="hint" hidden>Tap anywhere for sound</div>
 <script src="script.js"></script>
 </body>
 </html>
